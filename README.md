@@ -1,8 +1,8 @@
 # pointed
 
-**A Claude Code skill for work that is big or hard to put into words.** It looks at your files, interviews you one question at a time until your intent is clear, says it back to you, and only then writes the prompt: sharp about what "done" looks like, open about how to get there. Nothing runs until you say so. The skill is written in Korean, but it talks in the language you write in.
+**An agent skill for work that is big or hard to put into words.** Made for Claude Code, and it also works in Codex, Cursor and other apps that read `SKILL.md`. It looks at your files, interviews you one question at a time, with answers you can click, until your intent is clear, says it back to you, and only then writes the prompt: sharp about what "done" looks like, open about how to get there. Nothing runs until you say so. The skill is written in Korean, but it talks in the language you write in.
 
-규모가 크거나 말로 풀어 설명하기 어려운 일을 AI에게 맡길 때 쓰는 Claude Code 스킬입니다. 파일을 먼저 살펴보고, 한 번에 하나씩 물어 의도를 끝까지 맞춘 뒤, Opus 5.6이 제 실력을 내기 좋은 프롬프트로 써 줍니다.
+규모가 크거나 말로 풀어 설명하기 어려운 일을 AI에게 맡길 때 쓰는 스킬입니다. Claude Code에서 만들었고, Codex나 Cursor처럼 `SKILL.md`를 읽는 다른 앱에서도 쓸 수 있습니다. 파일을 먼저 살펴보고, 한 번에 하나씩 물어 의도를 끝까지 맞춘 뒤, Opus 5.6이 제 실력을 내기 좋은 프롬프트로 써 줍니다.
 
 「로그인 버튼 색 바꿔 줘」 같은 일에는 필요 없습니다. 그냥 부탁하세요.
 
@@ -10,7 +10,7 @@
 
 1. **거친 한마디를 적습니다.** `/pointed 우리 텃밭 계획표 예쁘게 만들어줘. 자료는 notes.txt랑 beds.csv에 있어`
 2. **파일부터 봅니다.** 열어 보면 나오는 것은 묻지 않고, 자료끼리 안 맞는 곳을 찾아 둡니다.
-3. **한 번에 하나씩 묻습니다.** 질문마다 고를 것에 번호와 추천하는 답이 붙어 있어 「1」이나 「응」만 쳐도 넘어갑니다.
+3. **한 번에 하나씩 묻습니다.** 고를 것이 버튼으로 뜨고 추천하는 답이 맨 앞에 있어, 누르기만 해도 넘어갑니다. 고를 것이 마음에 안 들면 직접 써도 됩니다. 버튼을 띄우지 못하는 앱에서는 번호로 물으니 「1」이나 「응」만 치면 됩니다([앱마다 어떻게 되는지](#버튼이-뜨는-앱)).
 4. **이해한 의도를 다섯 줄 안쪽으로 다시 말하고** 맞는지 묻습니다.
 5. **프롬프트를 씁니다.** 무엇을 더했고 무엇을 AI에게 맡겼는지도 알려 줍니다. 「진행해」라고 하면 바로 시작하고, 복사해서 다른 곳에 써도 됩니다.
 
@@ -304,18 +304,43 @@ pointed의 결과가 뽑힌 수입니다. 칸마다 8번씩 견줬습니다.
 
 ## 설치
 
-터미널에 한 줄을 붙여 넣습니다.
+쓰는 앱에 맞는 한 줄을 터미널에 붙여 넣습니다.
+
+**Claude Code**
 
 ```bash
 git clone https://github.com/udawon/pointed.git ~/.claude/skills/pointed
 ```
 
-Claude Code를 새로 열고 `/pointed` 뒤에 하고 싶은 일을 평소 말투로 적으면 됩니다. 나온 프롬프트가 괜찮으면 「진행해」라고 하거나, 복사해서 다른 곳에 붙여 넣으세요.
+**Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode** (모두 이 폴더를 함께 읽습니다)
+
+```bash
+git clone https://github.com/udawon/pointed.git ~/.agents/skills/pointed
+```
+
+앱을 새로 열고 `/pointed` 뒤에 하고 싶은 일을 평소 말투로 적으면 됩니다. Codex에서는 `$pointed`라고 씁니다. `/pointed`가 안 되는 앱에서는 「pointed 스킬로 다듬어 줘」라고 말하면 됩니다. 나온 프롬프트가 괜찮으면 「진행해」라고 하거나, 복사해서 다른 곳에 붙여 넣으세요.
 
 한 프로젝트에서만 쓰려면 `~/.claude/skills/pointed` 대신 그 프로젝트의 `.claude/skills/pointed`에 받습니다.
 
 - 업데이트: `git -C ~/.claude/skills/pointed pull`
 - 삭제: `~/.claude/skills/pointed` 폴더를 지웁니다.
+
+다른 앱에 받았으면 두 줄의 `.claude`를 `.agents`로 바꿉니다.
+
+### 버튼이 뜨는 앱
+
+버튼은 스킬이 아니라 앱이 그립니다. 스킬은 앱에 「골라서 답하게 하는 도구」가 있으면 이름이 무엇이든 찾아서 쓰고, 없으면 같은 질문을 번호로 묻습니다.
+
+| 앱 | 버튼 | 확인 |
+|---|---|---|
+| Claude Code | 뜹니다 | 직접 확인 |
+| Codex | Plan 모드와 기본 모드에서 뜹니다. `codex exec`에서는 고를 것이 글로만 나옵니다 | 직접 확인 |
+| Paseo에서 여는 Claude와 Codex | 뜹니다 | 직접 확인 |
+| Cursor | 뜹니다. 모드나 모델에 따라 번호로 물을 수 있습니다 | 도구가 있는 것만 확인 |
+| Gemini CLI, GitHub Copilot CLI, OpenCode | 뜹니다 | 공식 문서로만 확인 |
+| 그 밖의 앱 | 그런 도구가 있으면 버튼, 없으면 번호 | 번호로 묻는 것은 직접 확인 |
+
+2026년 12월 24일 기준입니다.
 
 ## 프롬프트는 이렇게 씁니다
 
